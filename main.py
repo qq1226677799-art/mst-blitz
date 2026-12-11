@@ -1,14 +1,15 @@
-import sys
+import sys, os
 def solve():
-    d=list(map(int,sys.stdin.buffer.read().split()))
+    i=os.listdir('/input')[0]
+    d=list(map(int,open('/input/'+i,'rb').read().split()))
     if len(d)<2: return
     n,m=d[0],d[1]; edges=[]
-    i=2
+    j=2
     for _ in range(m):
-        if i+2>=len(d): break
-        edges.append((d[i+2],d[i],d[i+1])); i+=3
+        if j+2>=len(d): break
+        edges.append((d[j+2],d[j],d[j+1])); j+=3
     if n<=1:
-        print(0); return
+        open('/output/'+i[:-3]+'.out','w').write('0\n'); return
     edges.sort()
     par=list(range(n)); sz=[1]*n
     def find(x):
@@ -23,5 +24,5 @@ def solve():
             if sz[ru]<sz[rv]: ru,rv=rv,ru
             par[rv]=ru; sz[ru]+=sz[rv]; tot+=w; used+=1
             if used==n-1: break
-    print(tot if used==n-1 else -1)
+    open('/output/'+i[:-3]+'.out','w').write(str(tot if used==n-1 else -1)+'\n')
 if __name__=='__main__': solve()
